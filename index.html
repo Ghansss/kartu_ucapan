@@ -1260,18 +1260,22 @@
         setDownloadStatus('');
         prepareCard();
 
-        await prepareMusicAndWait(currentCard, sessionId);
+        // Ambil cadangan foto Base64 paralel dengan lagu (tahan blokir browser)
+        if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !cachedPhotoDataUrl) {
+          preloadPhotoDataUrl();
+        }
+
+        // Tunggu lagu dan foto siap (maks. 3 detik untuk foto agar tombol tidak macet)
+        await Promise.all([
+          prepareMusicAndWait(currentCard, sessionId),
+          waitForPhotoReady(3000)
+        ]);
         if (sessionId !== activeSessionId) return;
 
         findButton.disabled = false;
         findButton.textContent = 'Discover My Letter';
         showScreen(envelopeSection);
         openEnvelopeButton.focus();
-
-        // Preload foto Base64 di background hanya jika foto berasal dari luar domain GitHub Pages
-        if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !cachedPhotoDataUrl) {
-          preloadPhotoDataUrl();
-        }
       } catch (error) {
         findButton.disabled = false;
         findButton.textContent = 'Discover My Letter';
@@ -1311,8 +1315,8 @@
         photo.classList.remove('hidden');
         photoStatus.classList.add('hidden');
       };
-      photo.onerror = function () {
-        if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !photoFallbackTried && !cachedPhotoDataUrl) {
+     photo.onerror = function () {
+        if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !photoFallbackTried) {
           photoFallbackTried = true;
           const sessionId = activeSessionId;
           getOrFetchPhotoDataUrl()
@@ -1337,6 +1341,14 @@
       if (!pendingPhotoUrl) {
         photoStatus.textContent = 'URL foto tidak ditemukan di kolom photo/foto pada Google Sheets.';
         photoStatus.classList.remove('hidden');
+      } else {
+        loadCardPhoto();
+      };
+      if (!pendingPhotoUrl) {
+        photoStatus.textContent = 'URL foto tidak ditemukan di kolom photo/foto pada Google Sheets.';
+        photoStatus.classList.remove('hidden');
+      } else {
+        loadCardPhoto();
       }
 
       const memoryBox = document.getElementById('memoryBox');
@@ -1372,6 +1384,12 @@
       const photo = document.getElementById('cardPhoto');
       const photoStatus = document.getElementById('photoStatus');
       if (!pendingPhotoUrl) return;
+      const targetSrc = cachedPhotoDataUrl || pendingPhotoUrl;
+      if (photo.getAttribute('src') === targetSrc && photo.complete && photo.naturalWidth > 0) {
+        photo.classList.remove('hidden');
+        photoStatus.classList.add('hidden');
+        return;
+      }
       photo.loading = 'eager';
       photoStatus.classList.add('hidden');
       photo.classList.add('hidden');
@@ -1386,6 +1404,52 @@
         photo.removeAttribute('crossorigin');
         photo.src = pendingPhotoUrl;
       }
+    }
+
+    function waitForPhotoReady(maxWaitMs) {
+      return new Promise(function (resolve) {
+        if (!pendingPhotoUrl) {
+          resolve(true);
+          return;
+        }
+        const photo = document.getElementById('cardPhoto');
+        if (photo.complete && photo.naturalWidth > 0) {
+          photo.classList.remove('hidden');
+          resolve(true);
+          return;
+        }
+
+        let settled = false;
+        let timer = null;
+        const originalOnLoad = photo.onload;
+        const originalOnError = photo.onerror;
+
+        function finish(ok) {
+          if (settled) return;
+          settled = true;
+          if (timer) window.clearTimeout(timer);
+          photo.onload = originalOnLoad;
+          photo.onerror = originalOnError;
+          resolve(ok);
+        }
+
+        photo.onload = function (e) {
+          if (typeof originalOnLoad === 'function') originalOnLoad.call(photo, e);
+          if (photo.decode) {
+            photo.decode().catch(function () {}).then(function () { finish(true); });
+          } else {
+            finish(true);
+          }
+        };
+
+        photo.onerror = function (e) {
+          const canTryFallback = pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !photoFallbackTried;
+          if (typeof originalOnError === 'function') originalOnError.call(photo, e);
+          if (!canTryFallback) finish(false);
+        };
+
+        timer = window.setTimeout(function () { finish(false); }, maxWaitMs);
+      });
     }
 
     function openEnvelope() {
@@ -1412,7 +1476,13 @@
       window.setTimeout(function () {
         if (sessionId !== activeSessionId) return;
         showScreen(cardSection);
-        loadCardPhoto();
+        const photo = document.getElementById('cardPhoto');
+        if (pendingPhotoUrl && !photo.getAttribute('src')) {
+          loadCardPhoto();
+        } else if (pendingPhotoUrl && photo.complete && photo.naturalWidth > 0) {
+          photo.classList.remove('hidden');
+          document.getElementById('photoStatus').classList.add('hidden');
+        }
         const card = document.getElementById('personalCard');
         card.style.animation = 'none';
         void card.offsetWidth;
