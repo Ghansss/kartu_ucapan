@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1f">
+  <meta property="og:title" content="A Chapter Ends, A Legacy Remains">
+  <meta property="og:description" content="Enter your username to open a personal letter of appreciation for your journey with us.">
+  <title>A Chapter Ends, A Legacy Remains</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #0a1224;
+      --navy-soft: #131f3a;
+      --gold: #c7aa78;
+      --gold-light: #e5d2ad;
+      --ivory: #f5efe4;
+      --ink: #37332e;
+      --muted: #c4ccda;
+      --rose-paper: #fff0f1;
+      --rose-ink: #69404b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: #050814;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(180deg, #040712 0%, #091226 42%, #111c36 78%, #1a2540 100%);
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    /* ===== LATAR LANGIT MALAM BERBINTANG ===== */
+    .night-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 42% at 50% 108%, rgba(45, 62, 102, .48), transparent 65%),
+        radial-gradient(circle at 18% 24%, rgba(72, 92, 152, .20), transparent 42%),
+        radial-gradient(circle at 84% 72%, rgba(92, 66, 118, .18), transparent 42%),
+        radial-gradient(ellipse 90% 34% at 48% 36%, rgba(120, 148, 210, .09), transparent 70%);
+      transition: opacity .8s ease;
+    }
+
+    .night-sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 6, 14, 0);
+      transition: background .8s ease;
+    }
+
+    body.is-reading .night-sky::after {
+      background: rgba(3, 6, 14, .34);
+    }
+
+    .moon {
+      position: absolute;
+      top: clamp(26px, 6vh, 64px);
+      right: clamp(22px, 7vw, 88px);
+      width: clamp(46px, 6vw, 68px);
+      height: clamp(46px, 6vw, 68px);
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: inset -13px -5px 0 1px #f3e8cf;
+      filter: drop-shadow(0 0 18px rgba(243, 232, 207, .55)) drop-shadow(0 0 46px rgba(173, 198, 248, .22));
+      opacity: .92;
+      transform: rotate(-16deg);
+      transition: opacity .7s ease;
+    }
+
+    body.is-reading .moon {
+      opacity: .42;
+    }
+
+    #starfieldCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #floatingContainer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .float-particle {
+      position: absolute;
+      bottom: -35px;
+      color: var(--gold-light);
+      opacity: 0;
+      text-shadow: 0 0 14px rgba(229, 210, 173, .38);
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: .62; }
+      82% { opacity: .42; }
+      100% { transform: translate3d(35px, -112vh, 0) rotate(300deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 540px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      line-height: 1.8;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 8vw, 51px);
+      font-weight: 500;
+      line-height: 1.15;
+      text-shadow: 0 4px 26px rgba(4, 9, 22, .85);
+    }
+
+    .subtitle {
+      max-width: 420px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+      text-shadow: 0 2px 14px rgba(4, 9, 22, .82);
+    }
+
+    .input-panel {
+      padding: 25px;
+      border: 1px solid rgba(229, 210, 173, .24);
+      border-radius: 18px;
+      background: rgba(8, 15, 32, .52);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 10px;
+      color: #e8dcc7;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    input {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 10px;
+      outline: none;
+      background: rgba(5, 10, 22, .48);
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    input::placeholder { color: #96a0b3; }
+    input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(199, 170, 120, .15); }
+
+    .primary-button {
+      width: 100%;
+      min-height: 49px;
+      margin-top: 13px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #182032;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .primary-button:hover { transform: translateY(-2px); background: #dfc69b; }
+    .primary-button:disabled { cursor: wait; opacity: .72; transform: none; }
+
+    .status {
+      min-height: 20px;
+      margin: 13px 0 0;
+      color: #f0b8b8;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .screen[hidden], .hidden { display: none !important; }
+
+    /* Envelope */
+    .envelope-section { padding-top: 6px; }
+
+    .envelope-button {
+      display: block;
+      width: min(290px, 82vw);
+      height: 205px;
+      margin: 50px auto 23px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 900px;
+    }
+
+    .envelope {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      background: #b38e67;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, .52), 0 0 42px rgba(229, 210, 173, .08);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px;
+      background: #b38e67;
+    }
+
+    .letter-preview {
+      position: absolute;
+      z-index: 2;
+      left: 8%;
+      bottom: 7%;
+      display: grid;
+      width: 84%;
+      height: 83%;
+      place-items: start center;
+      padding-top: 20px;
+      background: #fffaf0;
+      color: #8c7456;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      transition: transform .9s ease .15s;
+    }
+
+    .envelope-front {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      border-radius: 5px;
+      background: #c5a47e;
+      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      border-radius: 5px;
+      background: #dfc49d;
+      clip-path: polygon(0 0, 100% 0, 50% 61%);
+      transform-origin: top center;
+      transition: transform .8s ease;
+    }
+
+    .wax-seal {
+      position: absolute;
+      z-index: 6;
+      top: 48%;
+      left: 50%;
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      background: #8e4650;
+      color: #fff1e9;
+      font-size: 17px;
+      transform: translate(-50%, -50%);
+      transition: opacity .25s ease;
+    }
+
+    .envelope.is-open .envelope-flap { z-index: 1; transform: rotateX(180deg); }
+    .envelope.is-open .letter-preview { transform: translateY(-105px); }
+    .envelope.is-open .wax-seal { opacity: 0; }
+
+    .tap-instruction {
+      margin-bottom: 8px;
+      color: #e8d9bd;
+      font-size: 11px;
+      letter-spacing: 2px;
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes softPulse { 50% { opacity: .48; } }
+
+    /* Music player di atas kartu */
+    .music-player {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 18px;
+      padding: 8px 16px 8px 8px;
+      border: 1px solid rgba(229, 210, 173, .30);
+      border-radius: 50px;
+      background: rgba(10, 17, 34, .68);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: playerReveal .5s ease both;
+    }
+
+    @keyframes playerReveal {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .music-toggle {
+      display: grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #182032;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .music-copy { min-width: 0; text-align: left; }
+    .music-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .music-title { color: #f0e4cd; font-size: 11px; font-weight: 600; }
+    .music-status { margin-top: 2px; color: #b7c1d1; font-size: 10px; max-width: 240px; overflow-wrap: anywhere; }
+    .music-status:empty { display: none; }
+    .music-player.is-playing .music-toggle { animation: musicPulse 1.5s ease-in-out infinite; }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      opacity: .35;
+      transition: opacity .25s ease;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold-light);
+    }
+
+    .music-player.is-playing .eq-bars { opacity: 1; }
+    .music-player.is-playing .eq-bars span:nth-child(1) { animation: eqBounce .75s ease-in-out infinite; }
+    .music-player.is-playing .eq-bars span:nth-child(2) { animation: eqBounce .95s ease-in-out .15s infinite; }
+    .music-player.is-playing .eq-bars span:nth-child(3) { animation: eqBounce .7s ease-in-out .3s infinite; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    @keyframes musicPulse {
+      50% { box-shadow: 0 0 0 7px rgba(199, 170, 120, .14); }
+    }
+
+    /* Download action */
+    .card-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 24px;
+      border: 1px solid rgba(229, 210, 173, .45);
+      border-radius: 50px;
+      background: rgba(199, 170, 120, .18);
+      color: #f4e6cb;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .6px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .download-button:hover {
+      transform: translateY(-1px);
+      background: rgba(199, 170, 120, .30);
+      border-color: var(--gold-light);
+    }
+
+    .download-button:disabled {
+      cursor: wait;
+      opacity: .65;
+      transform: none;
+    }
+
+    .download-status {
+      min-height: 16px;
+      margin: 0;
+      max-width: 440px;
+      color: #d8c8a9;
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .download-status.is-error {
+      color: #f0b8b8;
+    }
+
+    /* Personal card */
+    .card-section { margin-top: 8px; }
+
+    .card {
+      --paper: #f5efe4;
+      --card-ink: #37332e;
+      --card-accent: #a58a65;
+      --card-muted: #8d7b67;
+      --memory-bg: rgba(183, 154, 112, .09);
+      --memory-ink: #695c4e;
+      --frame-color: rgba(255, 255, 255, .7);
+      position: relative;
+      overflow: hidden;
+      padding: 37px 30px 32px;
+      border: 1px solid rgba(171, 142, 101, .35);
+      border-radius: 5px;
+      background: var(--paper);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .48);
+      color: var(--card-ink);
+      text-align: center;
+      animation: cardReveal .9s ease both;
+      transition: background .35s ease, color .35s ease, border-color .35s ease;
+    }
+
+    .card::before {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      border: 1px solid rgba(166, 139, 99, .30);
+      content: '';
+      pointer-events: none;
+    }
+
+    .card.theme-midnight {
+      --paper: #1d293c;
+      --card-ink: #f4ead8;
+      --card-accent: #d5b77e;
+      --card-muted: #d0c3ad;
+      --memory-bg: rgba(213, 183, 126, .10);
+      --memory-ink: #eee1ca;
+      --frame-color: rgba(245, 239, 228, .75);
+      border-color: rgba(213, 183, 126, .58);
+    }
+
+    .card.theme-midnight::before { border-color: rgba(213, 183, 126, .38); }
+
+    .card.theme-rose {
+      --paper: #fff0f1;
+      --card-ink: #693f4b;
+      --card-accent: #a86678;
+      --card-muted: #956d77;
+      --memory-bg: rgba(168, 102, 120, .09);
+      --memory-ink: #704b55;
+      --frame-color: rgba(255, 255, 255, .85);
+      border-color: rgba(168, 102, 120, .35);
+    }
+
+    .card.theme-vintage {
+      --paper: #f0e2c7;
+      --card-ink: #493827;
+      --card-accent: #956d43;
+      --card-muted: #80664c;
+      --memory-bg: rgba(126, 91, 53, .10);
+      --memory-ink: #5e4935;
+      --frame-color: rgba(255, 250, 236, .85);
+      border: 2px solid #a78359;
+      border-radius: 2px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .48), inset 0 0 35px rgba(139, 101, 58, .08);
+    }
+
+    .card.theme-vintage::before {
+      top: 9px;
+      right: 9px;
+      bottom: 9px;
+      left: 9px;
+      border: 1px dashed rgba(126, 91, 53, .55);
+    }
+
+    .card.theme-nature {
+      --paper: #edf2e8;
+      --card-ink: #33483a;
+      --card-accent: #6e896f;
+      --card-muted: #667b69;
+      --memory-bg: rgba(91, 122, 94, .10);
+      --memory-ink: #405b47;
+      --frame-color: rgba(255, 255, 255, .82);
+      border-color: rgba(96, 127, 99, .42);
+    }
+
+    .card.theme-nature::before { border-color: rgba(96, 127, 99, .35); }
+
+    .card.theme-minimalist {
+      --paper: #ffffff;
+      --card-ink: #303943;
+      --card-accent: #687987;
+      --card-muted: #7b8791;
+      --memory-bg: #f2f5f7;
+      --memory-ink: #4b5862;
+      --frame-color: #f3f5f6;
+      border-color: #d7dde2;
+      border-radius: 10px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .35);
+    }
+
+    .card.theme-minimalist::before {
+      border-color: #e1e6ea;
+      border-radius: 5px;
+    }
+
+    .card.theme-minimalist h2 { font-family: 'DM Sans', sans-serif; font-weight: 600; }
+
+    .card .card-kicker { color: var(--card-accent); }
+    .card .card-meta { color: var(--card-muted); }
+    .card .card-photo { border-color: var(--frame-color); }
+    .card .card-divider { background: var(--card-accent); }
+    .card .memory-box { background: var(--memory-bg); color: var(--memory-ink); border-left-color: var(--card-accent); }
+    .card .memory-label { color: var(--card-accent); }
+    .card .signature-label { color: var(--card-muted); }
+    .card .closing-line { color: var(--card-accent); }
+
+    .envelope.theme-midnight .envelope-back { background: #26364e; }
+    .envelope.theme-midnight .envelope-front { background: #354763; }
+    .envelope.theme-midnight .envelope-flap { background: #d5b77e; }
+
+    .envelope.theme-rose .envelope-back { background: #d5a2ae; }
+    .envelope.theme-rose .envelope-front { background: #e6bbc4; }
+    .envelope.theme-rose .envelope-flap { background: #f4dce1; }
+    .envelope.theme-rose .wax-seal { background: #965568; }
+
+    .envelope.theme-vintage .envelope-back { background: #95744d; }
+    .envelope.theme-vintage .envelope-front { background: #b18b5e; }
+    .envelope.theme-vintage .envelope-flap { background: #d9bf96; }
+    .envelope.theme-vintage .wax-seal { background: #704536; }
+
+    .envelope.theme-nature .envelope-back { background: #71876f; }
+    .envelope.theme-nature .envelope-front { background: #91a48b; }
+    .envelope.theme-nature .envelope-flap { background: #c8d5bd; }
+    .envelope.theme-nature .wax-seal { background: #526d55; }
+
+    .envelope.theme-minimalist .envelope-back { background: #aeb8c1; }
+    .envelope.theme-minimalist .envelope-front { background: #c8d0d7; }
+    .envelope.theme-minimalist .envelope-flap { background: #edf0f2; }
+    .envelope.theme-minimalist .wax-seal { background: #596775; }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(28px) rotateX(-7deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    .card-kicker {
+      position: relative;
+      margin-bottom: 22px;
+      color: #a58a65;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .card h2 {
+      position: relative;
+      margin: 0 auto 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 6vw, 36px);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .card-meta {
+      position: relative;
+      margin-bottom: 21px;
+      color: #8d7b67;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .card-photo {
+      position: relative;
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 300px;
+      margin: 0 auto 10px;
+      border: 5px solid rgba(255,255,255,.7);
+      border-radius: 3px;
+      background: rgba(0, 0, 0, .035);
+      box-shadow: 0 8px 22px rgba(65, 49, 31, .12);
+    }
+
+    .media-status {
+      position: relative;
+      margin: 0 auto 20px;
+      color: var(--card-muted);
+      font-size: 11px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .card-divider {
+      position: relative;
+      width: 48px;
+      height: 1px;
+      margin: 20px auto;
+      background: #b79a70;
+    }
+
+    .card-message {
+      position: relative;
+      margin: 0;
+      font-size: 13px;
+      line-height: 2;
+      text-align: left;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .memory-box {
+      position: relative;
+      margin-top: 22px;
+      padding: 15px;
+      border-left: 2px solid #b79a70;
+      background: rgba(183, 154, 112, .09);
+      color: #695c4e;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.8;
+      text-align: left;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .memory-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #a18865;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .signature-label {
+      position: relative;
+      margin: 25px 0 0;
+      color: #8b7965;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .signature-name {
+      position: relative;
+      margin: 5px 0 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+
+    .closing-line {
+      position: relative;
+      margin: 25px auto 0;
+      color: #9b866a;
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .back-button {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border: 0;
+      background: transparent;
+      color: #e0d0b2;
+      cursor: pointer;
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 24px 14px; }
+      .input-panel { padding: 20px; }
+      .card { padding: 31px 23px 27px; }
+      .envelope-button { height: 180px; margin-top: 40px; }
+      .moon { top: 20px; right: 18px; width: 42px; height: 42px; box-shadow: inset -10px -4px 0 1px #f3e8cf; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="night-sky" aria-hidden="true">
+    <div class="moon"></div>
+  </div>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <div id="floatingContainer" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- SCREEN 1: USERNAME -->
+    <section id="homeSection" class="screen">
+      <p class="eyebrow" id="homeEyebrow">A TRIBUTE TO OUR JOURNEY</p>
+      <h1>A Chapter Ends,<br>A Legacy Remains.</h1>
+      <p class="subtitle">
+        Every contribution leaves a mark. Enter your username to open a
+        personal letter of appreciation for your journey with us.
+      </p>
+
+      <form class="input-panel" id="usernameForm">
+        <label class="input-label" for="usernameInput">Your username</label>
+        <input
+          id="usernameInput"
+          name="username"
+          type="text"
+          placeholder="Enter your username"
+          autocomplete="username"
+          minlength="2"
+          maxlength="30"
+          required
+        >
+        <button class="primary-button" id="findButton" type="submit">
+          Discover My Letter
+        </button>
+        <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: ENVELOPE -->
+    <section id="envelopeSection" class="screen envelope-section" hidden>
+      <p class="eyebrow" id="envelopeOrganization">A LETTER OF APPRECIATION</p>
+      <h1 id="envelopeTitle">A Letter For You.</h1>
+      <p class="subtitle">A little reminder of the memories and impact you have left behind.</p>
+
+      <button
+        class="envelope-button"
+        id="openEnvelopeButton"
+        type="button"
+        aria-label="Open your personal letter"
+      >
+        <span class="envelope" id="envelope">
+          <span class="envelope-back"></span>
+          <span class="letter-preview">A note for you</span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax-seal">✦</span>
+        </span>
+      </button>
+
+      <p class="tap-instruction">CLICK THE ENVELOPE TO OPEN</p>
+    </section>
+
+    <!-- SCREEN 3: PERSONAL CARD -->
+    <section id="cardSection" class="screen card-section" hidden>
+      <div class="music-player hidden" id="musicPlayer">
+        <button
+          class="music-toggle"
+          id="musicToggle"
+          type="button"
+          aria-label="Putar musik"
+          aria-pressed="false"
+        >▶</button>
+        <div class="music-copy">
+          <div class="music-title-row">
+            <span class="music-title">A Melody of Memories</span>
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <div class="music-status" id="musicStatus"></div>
+        </div>
+      </div>
+
+      <article class="card" id="personalCard">
+        <p class="card-kicker" id="cardOrganization">A CHAPTER IN OUR STORY</p>
+        <h2 id="cardGreeting">Thank You</h2>
+        <p class="card-meta" id="cardMeta"></p>
+
+        <img id="cardPhoto" class="card-photo hidden" alt="Foto kenangan organisasi" loading="eager" decoding="async">
+        <p id="photoStatus" class="media-status hidden" role="status">Foto tidak dapat dimuat. Periksa akses dan URL foto.</p>
+
+        <div class="card-divider"></div>
+        <p class="card-message" id="cardMessage"></p>
+
+        <div class="memory-box hidden" id="memoryBox">
+          <span class="memory-label">A MEMORY TO KEEP</span>
+          <span id="cardMemory"></span>
+        </div>
+
+        <div class="card-divider"></div>
+        <p class="signature-label">With appreciation,</p>
+        <p class="signature-name" id="cardSignature"></p>
+        <p class="closing-line">
+          Once a part of our journey,<br>always a part of our story.
+        </p>
+      </article>
+
+      <div class="card-actions">
+        <button class="download-button" id="downloadButton" type="button">
+          ↓ Download Kartu (PNG)
+        </button>
+        <p class="download-status" id="downloadStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <button class="back-button" id="backButton" type="button">← Back to the beginning</button>
+    </section>
+
+    <audio id="backgroundMusic" loop preload="auto" playsinline></audio>
+  </main>
+
+  <script>
+    'use strict';
+
+    // TEMPEL URL WEB APP APPS SCRIPT (/exec) DI SINI
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzJIx18AgbSlpiYnY-Mo3VVJoRQuFPwA087YVG5Xc5vhZcE7JEnxrzsbYzjGRN9vWn4/exec';
+
+    /* ===== LANGIT MALAM BERBINTANG ===== */
+    (function initStarfield() {
+      const canvas = document.getElementById('starfieldCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let shootingStar = null;
+      let nextShootAt = 0;
+      let rafId = 0;
+
+      const starPalette = [
+        '255, 255, 255',
+        '228, 239, 255',
+        '198, 220, 255',
+        '248, 232, 194'
+      ];
+
+      function buildStars() {
+        const count = Math.min(190, Math.max(85, Math.round((width * height) / 7200)));
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          let x = Math.random() * width;
+          let y = Math.random() * height;
+          if (i % 4 === 0) {
+            const t = Math.random();
+            x = t * width + (Math.random() - 0.5) * width * 0.24;
+            y = (0.82 - t * 0.68) * height + (Math.random() - 0.5) * height * 0.22;
+            if (x < 0 || x > width) x = Math.random() * width;
+            if (y < 0 || y > height) y = Math.random() * height;
+          }
+
+          const isBright = Math.random() > 0.88;
+          stars.push({
+            x: x,
+            y: y,
+            radius: isBright ? 1.45 + Math.random() * 1.15 : 0.55 + Math.random() * 0.95,
+            baseAlpha: isBright ? 0.72 + Math.random() * 0.28 : 0.26 + Math.random() * 0.55,
+            speed: 0.7 + Math.random() * 1.8,
+            phase: Math.random() * Math.PI * 2,
+            color: starPalette[Math.floor(Math.random() * starPalette.length)],
+            sparkle: isBright && Math.random() > 0.45
+          });
+        }
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildStars();
+        if (reduceMotion) drawFrame(performance.now());
+      }
+
+      function spawnShootingStar(now) {
+        const startX = width * (0.12 + Math.random() * 0.68);
+        const startY = height * (0.04 + Math.random() * 0.30);
+        const angle = (Math.PI / 180) * (24 + Math.random() * 14);
+        const speed = 420 + Math.random() * 200;
+        shootingStar = {
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          length: 95 + Math.random() * 75,
+          life: 0,
+          maxLife: 0.78 + Math.random() * 0.38
+        };
+        nextShootAt = now + 5200 + Math.random() * 6200;
+      }
+
+      function drawFrame(now) {
+        ctx.clearRect(0, 0, width, height);
+        const sec = now * 0.001;
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const twinkle = reduceMotion
+            ? 0.9
+            : 0.52 + 0.48 * Math.sin(sec * s.speed + s.phase);
+          const alpha = s.baseAlpha * twinkle;
+
+          ctx.fillStyle = 'rgba(' + s.color + ', ' + alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.sparkle && alpha > 0.58) {
+            const arm = s.radius * 3.8;
+            ctx.strokeStyle = 'rgba(' + s.color + ', ' + (alpha * 0.38).toFixed(3) + ')';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(s.x - arm, s.y);
+            ctx.lineTo(s.x + arm, s.y);
+            ctx.moveTo(s.x, s.y - arm);
+            ctx.lineTo(s.x, s.y + arm);
+            ctx.stroke();
+          }
+        }
+
+        if (!reduceMotion && !document.body.classList.contains('is-reading')) {
+          if (!shootingStar && now >= nextShootAt) {
+            spawnShootingStar(now);
+          }
+          if (shootingStar) {
+            shootingStar.life += 1 / 60;
+            const progress = shootingStar.life / shootingStar.maxLife;
+            if (progress >= 1) {
+              shootingStar = null;
+            } else {
+              const headX = shootingStar.x + shootingStar.vx * shootingStar.life;
+              const headY = shootingStar.y + shootingStar.vy * shootingStar.life;
+              const mag = Math.hypot(shootingStar.vx, shootingStar.vy);
+              const tailX = headX - (shootingStar.vx / mag) * shootingStar.length;
+              const tailY = headY - (shootingStar.vy / mag) * shootingStar.length;
+              const fade = Math.sin(progress * Math.PI);
+
+              const grad = ctx.createLinearGradient(headX, headY, tailX, tailY);
+              grad.addColorStop(0, 'rgba(255, 248, 228, ' + (0.9 * fade).toFixed(3) + ')');
+              grad.addColorStop(0.35, 'rgba(229, 210, 173, ' + (0.45 * fade).toFixed(3) + ')');
+              grad.addColorStop(1, 'rgba(229, 210, 173, 0)');
+
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 1.6;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(headX, headY);
+              ctx.lineTo(tailX, tailY);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function loop(now) {
+        drawFrame(now);
+        rafId = window.requestAnimationFrame(loop);
+      }
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(resize, 150);
+      });
+
+      resize();
+      if (!reduceMotion) {
+        nextShootAt = performance.now() + 2600;
+        rafId = window.requestAnimationFrame(loop);
+      }
+      window.addEventListener('beforeunload', function () {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    })();
+
+    /* ===== LOGIKA KARTU UCAPAN (FETCH KE APPS SCRIPT API) ===== */
+    let currentCard = null;
+    let activeUsername = '';
+    let activeSessionId = 0;
+    let pendingPhotoUrl = '';
+    let cachedPhotoDataUrl = '';
+    let photoDataPromise = null;
+    let photoFallbackTried = false;
+    let currentAudioObjectUrl = '';
+    let isDownloading = false;
+    let particleInterval = null;
+    let isOpening = false;
+    let fadeTimer = null;
+
+    const homeSection = document.getElementById('homeSection');
+    const envelopeSection = document.getElementById('envelopeSection');
+    const cardSection = document.getElementById('cardSection');
+    const usernameInput = document.getElementById('usernameInput');
+    const findButton = document.getElementById('findButton');
+    const statusMessage = document.getElementById('statusMessage');
+    const envelope = document.getElementById('envelope');
+    const openEnvelopeButton = document.getElementById('openEnvelopeButton');
+    const floatingContainer = document.getElementById('floatingContainer');
+    const audio = document.getElementById('backgroundMusic');
+    const musicPlayer = document.getElementById('musicPlayer');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicStatus = document.getElementById('musicStatus');
+    const downloadButton = document.getElementById('downloadButton');
+    const downloadStatus = document.getElementById('downloadStatus');
+
+    function showScreen(screenToShow) {
+      [homeSection, envelopeSection, cardSection].forEach(function (screen) {
+        screen.hidden = screen !== screenToShow;
+      });
+      document.body.classList.toggle('is-reading', screenToShow === cardSection);
+    }
+
+    function setStatus(message) {
+      statusMessage.textContent = message || '';
+    }
+
+    function setDownloadStatus(message, isError) {
+      downloadStatus.textContent = message || '';
+      downloadStatus.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function isSameOriginUrl(url) {
+      try {
+        return new URL(url, window.location.href).origin === window.location.origin;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchApiJson(params) {
+      if (!API_URL || API_URL.indexOf('https://script.google.com/') !== 0) {
+        throw new Error('API_URL belum diisi dengan URL /exec Apps Script.');
+      }
+      const query = new URLSearchParams(params).toString();
+      const response = await fetch(API_URL + '?' + query, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+      if (!response.ok) {
+        throw new Error('Server mengembalikan HTTP ' + response.status + '.');
+      }
+      return response.json();
+    }
+
+    function clearFade() {
+      if (fadeTimer) {
+        window.clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }
+
+    function revokeAudioObjectUrl() {
+      if (currentAudioObjectUrl) {
+        URL.revokeObjectURL(currentAudioObjectUrl);
+        currentAudioObjectUrl = '';
+      }
+    }
+
+    function base64ToBlobUrl(base64, mimeType) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return URL.createObjectURL(new Blob([bytes], { type: mimeType || 'audio/mpeg' }));
+    }
+
+    function waitForAudioReady(maxWaitMs) {
+      return new Promise(function (resolve) {
+        if (audio.readyState >= 2) {
+          resolve(true);
+          return;
+        }
+        let settled = false;
+        let timer = null;
+
+        function finish(ok) {
+          if (settled) return;
+          settled = true;
+          if (timer) window.clearTimeout(timer);
+          audio.removeEventListener('loadeddata', onReady);
+          audio.removeEventListener('canplay', onReady);
+          audio.removeEventListener('canplaythrough', onReady);
+          audio.removeEventListener('error', onError);
+          resolve(ok);
+        }
+
+        function onReady() { finish(true); }
+        function onError() { finish(false); }
+
+        audio.addEventListener('loadeddata', onReady);
+        audio.addEventListener('canplay', onReady);
+        audio.addEventListener('canplaythrough', onReady);
+        audio.addEventListener('error', onError);
+        timer = window.setTimeout(function () { finish(false); }, maxWaitMs);
+      });
+    }
+
+    function playAudioWithFade(startVol, targetVol, durationMs) {
+      clearFade();
+      try { audio.volume = startVol; } catch (e) {}
+
+      const playPromise = audio.play();
+
+      function startFade() {
+        const steps = 12;
+        const stepTime = Math.max(25, Math.round(durationMs / steps));
+        const increment = (targetVol - startVol) / steps;
+        let currentStep = 0;
+
+        fadeTimer = window.setInterval(function () {
+          currentStep += 1;
+          if (currentStep >= steps || audio.paused) {
+            try { audio.volume = targetVol; } catch (e) {}
+            clearFade();
+            return;
+          }
+          try { audio.volume = Math.min(targetVol, startVol + increment * currentStep); } catch (e) {}
+        }, stepTime);
+      }
+
+      if (playPromise && typeof playPromise.then === 'function') {
+        return playPromise.then(function () {
+          startFade();
+          syncMusicButton();
+        }).catch(function (err) {
+          try { audio.volume = targetVol; } catch (e) {}
+          clearFade();
+          throw err;
+        });
+      }
+
+      startFade();
+      syncMusicButton();
+      return Promise.resolve();
+    }
+
+    async function findCard(event) {
+      event.preventDefault();
+      setStatus('');
+
+      const username = usernameInput.value.trim();
+      if (!username) {
+        setStatus('Masukkan username terlebih dahulu.');
+        usernameInput.focus();
+        return;
+      }
+
+      findButton.disabled = true;
+      findButton.textContent = 'Menyiapkan surat…';
+
+      try {
+        const result = await fetchApiJson({ action: 'card', username: username });
+
+        if (!result || !result.success || !result.card) {
+          findButton.disabled = false;
+          findButton.textContent = 'Discover My Letter';
+          setStatus(result && result.message
+            ? result.message
+            : 'Kartu belum dapat ditemukan. Coba lagi.');
+          return;
+        }
+
+        activeSessionId += 1;
+        const sessionId = activeSessionId;
+        activeUsername = username.toLowerCase();
+        cachedPhotoDataUrl = '';
+        photoDataPromise = null;
+        photoFallbackTried = false;
+        isOpening = false;
+        currentCard = result.card;
+
+        setDownloadStatus('');
+        prepareCard();
+
+        await prepareMusicAndWait(currentCard, sessionId);
+        if (sessionId !== activeSessionId) return;
+
+        findButton.disabled = false;
+        findButton.textContent = 'Discover My Letter';
+        showScreen(envelopeSection);
+        openEnvelopeButton.focus();
+
+        // Preload foto Base64 di background hanya jika foto berasal dari luar domain GitHub Pages
+        if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !cachedPhotoDataUrl) {
+          preloadPhotoDataUrl();
+        }
+      } catch (error) {
+        findButton.disabled = false;
+        findButton.textContent = 'Discover My Letter';
+        setStatus(
+          error && error.message && error.message.indexOf('API_URL') !== -1
+            ? error.message
+            : 'Koneksi bermasalah. Pastikan deployment Apps Script berakses Anyone dan periksa internet.'
+        );
+        console.error('fetch card failure:', error);
+      }
+    }
+
+    function prepareCard() {
+      const organization = currentCard.organization || 'OUR ORGANIZATION';
+      document.getElementById('envelopeOrganization').textContent = organization;
+      document.getElementById('cardOrganization').textContent = organization.toUpperCase();
+      document.getElementById('envelopeTitle').textContent = 'A Letter For ' + currentCard.name + '.';
+
+      document.getElementById('cardGreeting').textContent = currentCard.greeting;
+      document.getElementById('cardMessage').textContent =
+        'Dear ' + currentCard.name + ',\n\n' + currentCard.message;
+      document.getElementById('cardSignature').textContent = currentCard.signature || organization;
+
+      const metaParts = [];
+      if (currentCard.position) metaParts.push(currentCard.position);
+      if (currentCard.period) metaParts.push(currentCard.period);
+      document.getElementById('cardMeta').textContent = metaParts.join('  •  ');
+
+      const photo = document.getElementById('cardPhoto');
+      const photoStatus = document.getElementById('photoStatus');
+      pendingPhotoUrl = currentCard.photo || '';
+      photo.classList.add('hidden');
+      photoStatus.classList.add('hidden');
+      photo.removeAttribute('src');
+      photo.removeAttribute('crossorigin');
+      photo.onload = function () {
+        photo.classList.remove('hidden');
+        photoStatus.classList.add('hidden');
+      };
+      photo.onerror = function () {
+        if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !photoFallbackTried && !cachedPhotoDataUrl) {
+          photoFallbackTried = true;
+          const sessionId = activeSessionId;
+          getOrFetchPhotoDataUrl()
+            .then(function (dataUrl) {
+              if (sessionId !== activeSessionId) return;
+              photo.removeAttribute('crossorigin');
+              photo.src = dataUrl;
+            })
+            .catch(function (err) {
+              if (sessionId !== activeSessionId) return;
+              photo.classList.add('hidden');
+              photoStatus.textContent = 'Foto gagal dimuat: ' + (err && err.message ? err.message : 'Periksa akses dan URL foto.');
+              photoStatus.classList.remove('hidden');
+              console.error('Card photo fallback error:', err);
+            });
+          return;
+        }
+        photo.classList.add('hidden');
+        photoStatus.textContent = 'Foto gagal dimuat. Periksa akses dan URL foto di Google Sheets.';
+        photoStatus.classList.remove('hidden');
+      };
+      if (!pendingPhotoUrl) {
+        photoStatus.textContent = 'URL foto tidak ditemukan di kolom photo/foto pada Google Sheets.';
+        photoStatus.classList.remove('hidden');
+      }
+
+      const memoryBox = document.getElementById('memoryBox');
+      const memoryText = document.getElementById('cardMemory');
+      if (currentCard.memory) {
+        memoryText.textContent = currentCard.memory;
+        memoryBox.classList.remove('hidden');
+      } else {
+        memoryText.textContent = '';
+        memoryBox.classList.add('hidden');
+      }
+
+      const supportedThemes = ['midnight', 'rose', 'vintage', 'nature', 'minimalist'];
+      const selectedTheme = supportedThemes.indexOf(currentCard.theme) !== -1
+        ? currentCard.theme
+        : 'midnight';
+      const personalCard = document.getElementById('personalCard');
+
+      personalCard.classList.remove(
+        'theme-midnight', 'theme-rose', 'theme-vintage',
+        'theme-nature', 'theme-minimalist'
+      );
+      personalCard.classList.add('theme-' + selectedTheme);
+
+      envelope.classList.remove(
+        'theme-midnight', 'theme-rose', 'theme-vintage',
+        'theme-nature', 'theme-minimalist'
+      );
+      envelope.classList.add('theme-' + selectedTheme);
+    }
+
+    function loadCardPhoto() {
+      const photo = document.getElementById('cardPhoto');
+      const photoStatus = document.getElementById('photoStatus');
+      if (!pendingPhotoUrl) return;
+      photo.loading = 'eager';
+      photoStatus.classList.add('hidden');
+      photo.classList.add('hidden');
+
+      if (cachedPhotoDataUrl) {
+        photo.removeAttribute('crossorigin');
+        photo.src = cachedPhotoDataUrl;
+      } else if (isSameOriginUrl(pendingPhotoUrl)) {
+        photo.crossOrigin = 'anonymous';
+        photo.src = pendingPhotoUrl;
+      } else {
+        photo.removeAttribute('crossorigin');
+        photo.src = pendingPhotoUrl;
+      }
+    }
+
+    function openEnvelope() {
+      if (!currentCard || isOpening) return;
+      isOpening = true;
+      const sessionId = activeSessionId;
+      openEnvelopeButton.disabled = true;
+      envelope.classList.add('is-open');
+
+      if (audio.getAttribute('src')) {
+        playAudioWithFade(0.45, 0.85, 450).catch(function (err) {
+          console.warn('Autoplay ditahan browser:', err);
+          musicStatus.textContent = 'Ketuk ▶ untuk memutar musik.';
+          syncMusicButton();
+        });
+      }
+
+      startFloatingAnimation();
+
+      if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl) && !cachedPhotoDataUrl) {
+        preloadPhotoDataUrl();
+      }
+
+      window.setTimeout(function () {
+        if (sessionId !== activeSessionId) return;
+        showScreen(cardSection);
+        loadCardPhoto();
+        const card = document.getElementById('personalCard');
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = '';
+        openEnvelopeButton.disabled = false;
+      }, 900);
+    }
+
+    function startFloatingAnimation() {
+      stopFloatingAnimation();
+
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      const symbols = ['✦', '✧', '⋆'];
+
+      function createParticle() {
+        const particle = document.createElement('span');
+        const duration = 8 + Math.random() * 6;
+        particle.className = 'float-particle';
+        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        particle.style.left = (Math.random() * 100) + '%';
+        particle.style.fontSize = (10 + Math.random() * 11) + 'px';
+        particle.style.animationDuration = duration + 's';
+        floatingContainer.appendChild(particle);
+        window.setTimeout(function () { particle.remove(); }, duration * 1000 + 300);
+      }
+
+      for (let i = 0; i < 6; i++) {
+        window.setTimeout(createParticle, i * 240);
+      }
+      particleInterval = window.setInterval(createParticle, 1300);
+    }
+
+    function stopFloatingAnimation() {
+      if (particleInterval) {
+        window.clearInterval(particleInterval);
+        particleInterval = null;
+      }
+      floatingContainer.replaceChildren();
+    }
+
+    async function prepareMusicAndWait(card, sessionId) {
+      clearFade();
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      revokeAudioObjectUrl();
+      musicStatus.textContent = '';
+      syncMusicButton();
+
+      if (!card || !card.music) {
+        musicPlayer.classList.add('hidden');
+        return;
+      }
+
+      musicPlayer.classList.remove('hidden');
+
+      if (card.isDriveMusic) {
+        if (card.audioData && card.audioData.base64) {
+          try {
+            currentAudioObjectUrl = base64ToBlobUrl(card.audioData.base64, card.audioData.mimeType);
+            card.audioData = null;
+
+            audio.src = currentAudioObjectUrl;
+            audio.load();
+            await waitForAudioReady(600);
+            if (sessionId !== activeSessionId) return;
+            musicStatus.textContent = '';
+            return;
+          } catch (err) {
+            console.error('Blob audio build error:', err);
+            musicStatus.textContent = 'Gagal memproses file audio.';
+            return;
+          }
+        }
+
+        console.error('Music bundle error:', card.audioError || 'Audio Drive kosong.');
+        musicStatus.textContent = card.audioError || 'Musik gagal dimuat.';
+        return;
+      }
+
+      // Tautan MP3 langsung dari GitHub Pages / hosting statis
+      audio.src = card.music;
+      audio.load();
+      await waitForAudioReady(2500);
+      if (sessionId !== activeSessionId) return;
+      musicStatus.textContent = '';
+    }
+
+    function toggleMusic() {
+      if (!audio.getAttribute('src')) {
+        musicStatus.textContent = 'Audio belum tersedia untuk kartu ini.';
+        return;
+      }
+
+      if (audio.paused) {
+        playAudioWithFade(0.55, 0.85, 220).catch(function (error) {
+          const code = audio.error ? audio.error.code : 0;
+          const reason = ({1: 'pemutaran dibatalkan', 2: 'gangguan jaringan atau akses file', 3: 'format audio tidak dapat dibaca', 4: 'format atau URL audio tidak didukung'})[code] || 'browser tidak dapat memutar file';
+          musicStatus.textContent = 'Musik gagal diputar: ' + reason + '.';
+          console.error('Audio playback error:', error, 'MediaError code:', code, 'URL:', audio.currentSrc);
+        });
+      } else {
+        clearFade();
+        audio.pause();
+        syncMusicButton();
+      }
+    }
+
+    function syncMusicButton() {
+      const playing = Boolean(!audio.paused && !audio.ended);
+      musicToggle.textContent = playing ? 'Ⅱ' : '▶';
+      musicToggle.setAttribute('aria-label', playing ? 'Jeda musik' : 'Putar musik');
+      musicToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      musicPlayer.classList.toggle('is-playing', playing);
+
+      if (playing) {
+        musicStatus.textContent = 'Now playing';
+      } else if (audio.getAttribute('src') && audio.currentTime > 0) {
+        musicStatus.textContent = 'Music paused';
+      }
+    }
+
+    audio.addEventListener('play', syncMusicButton);
+    audio.addEventListener('pause', syncMusicButton);
+    audio.addEventListener('ended', syncMusicButton);
+    audio.addEventListener('error', function () {
+      if (!audio.getAttribute('src')) return;
+      const code = audio.error ? audio.error.code : 0;
+      const reason = ({1: 'pemutaran dibatalkan', 2: 'gangguan jaringan atau izin akses', 3: 'format audio tidak didukung atau respons bukan audio', 4: 'URL audio tidak didukung'})[code] || 'file tidak dapat dimuat';
+      musicStatus.textContent = 'Musik gagal dimuat: ' + reason + '.';
+      console.error('Audio element error:', { code: code, url: audio.currentSrc });
+      syncMusicButton();
+    });
+
+    function getOrFetchPhotoDataUrl() {
+      if (cachedPhotoDataUrl) return Promise.resolve(cachedPhotoDataUrl);
+      if (!photoDataPromise) {
+        const sessionId = activeSessionId;
+        photoDataPromise = fetchApiJson({ action: 'image', username: activeUsername })
+          .then(function (res) {
+            if (!res || !res.success || !res.dataUrl) {
+              throw new Error(res && res.message ? res.message : 'Foto tidak dapat diambil.');
+            }
+            if (sessionId === activeSessionId) cachedPhotoDataUrl = res.dataUrl;
+            return res.dataUrl;
+          })
+          .catch(function (err) {
+            if (sessionId === activeSessionId) photoDataPromise = null;
+            throw err;
+          });
+      }
+      return photoDataPromise;
+    }
+
+    function preloadPhotoDataUrl() {
+      getOrFetchPhotoDataUrl().catch(function (err) {
+        console.warn('Preload photo gagal:', err && err.message ? err.message : err);
+      });
+    }
+
+    async function ensurePhotoDataUrlForExport() {
+      if (!pendingPhotoUrl || isSameOriginUrl(pendingPhotoUrl)) return;
+      const photo = document.getElementById('cardPhoto');
+      const dataUrl = await getOrFetchPhotoDataUrl();
+      if (dataUrl && photo.getAttribute('src') !== dataUrl) {
+        await new Promise(function (resolve) {
+          const done = function () {
+            photo.removeEventListener('load', done);
+            photo.removeEventListener('error', done);
+            resolve();
+          };
+          photo.addEventListener('load', done);
+          photo.addEventListener('error', done);
+          photo.removeAttribute('crossorigin');
+          photo.src = dataUrl;
+        });
+        if (photo.decode) {
+          try { await photo.decode(); } catch (e) {}
+        }
+      }
+    }
+
+    async function downloadCard() {
+      if (!currentCard || isDownloading) return;
+
+      if (typeof html2canvas === 'undefined') {
+        setDownloadStatus('Library html2canvas gagal dimuat. Matikan ad blocker atau periksa koneksi internet.', true);
+        return;
+      }
+
+      isDownloading = true;
+      downloadButton.disabled = true;
+      downloadButton.textContent = 'Menyiapkan gambar…';
+      setDownloadStatus('');
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        if (pendingPhotoUrl && !isSameOriginUrl(pendingPhotoUrl)) {
+          setDownloadStatus('Memproses foto agar masuk ke hasil download…');
+          await ensurePhotoDataUrlForExport();
+        }
+
+        setDownloadStatus('Membuat file PNG…');
+        const personalCard = document.getElementById('personalCard');
+        const canvas = await html2canvas(personalCard, {
+          scale: Math.min(3, Math.max(2, window.devicePixelRatio || 2)),
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: null,
+          logging: false,
+          onclone: function (clonedDoc) {
+            const clonedCard = clonedDoc.getElementById('personalCard');
+            if (clonedCard) {
+              clonedCard.style.animation = 'none';
+              clonedCard.style.opacity = '1';
+              clonedCard.style.transform = 'none';
+              clonedCard.style.transition = 'none';
+              clonedCard.style.boxShadow = 'none';
+            }
+            const clonedPhotoStatus = clonedDoc.getElementById('photoStatus');
+            if (clonedPhotoStatus) {
+              clonedPhotoStatus.style.display = 'none';
+            }
+          }
+        });
+
+        const safeName = String(currentCard.name || 'Ucapan')
+          .trim()
+          .replace(/[^a-zA-Z0-9_-]+/g, '_')
+          .replace(/^_+|_+$/g, '') || 'Ucapan';
+        const fileName = 'Kartu_Ucapan_' + safeName + '.png';
+
+        await new Promise(function (resolve, reject) {
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (!blob) {
+                reject(new Error('Gagal membuat file gambar PNG.'));
+                return;
+              }
+              const blobUrl = URL.createObjectURL(blob);
+              const link = document.createElement('a');
+              link.href = blobUrl;
+              link.download = fileName;
+              document.body.appendChild(link);
+              link.click();
+              link.remove();
+              window.setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+              resolve();
+            }, 'image/png');
+          } else {
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            resolve();
+          }
+        });
+
+        setDownloadStatus('Kartu berhasil diunduh sebagai ' + fileName + '.');
+      } catch (error) {
+        console.error('Download card error:', error);
+        setDownloadStatus(
+          'Gagal mengunduh kartu: ' + (error && error.message ? error.message : 'terjadi kesalahan.'),
+          true
+        );
+      } finally {
+        isDownloading = false;
+        downloadButton.disabled = false;
+        downloadButton.textContent = '↓ Download Kartu (PNG)';
+      }
+    }
+
+    function goHome() {
+      activeSessionId += 1;
+      activeUsername = '';
+      currentCard = null;
+      pendingPhotoUrl = '';
+      cachedPhotoDataUrl = '';
+      photoDataPromise = null;
+      photoFallbackTried = false;
+      isDownloading = false;
+      isOpening = false;
+      stopFloatingAnimation();
+
+      clearFade();
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      revokeAudioObjectUrl();
+      musicPlayer.classList.add('hidden');
+      musicStatus.textContent = '';
+      syncMusicButton();
+
+      downloadButton.disabled = false;
+      downloadButton.textContent = '↓ Download Kartu (PNG)';
+      setDownloadStatus('');
+
+      envelope.classList.remove('is-open');
+      usernameInput.value = '';
+      setStatus('');
+      showScreen(homeSection);
+      usernameInput.focus();
+    }
+
+    document.getElementById('usernameForm').addEventListener('submit', findCard);
+    openEnvelopeButton.addEventListener('click', openEnvelope);
+    musicToggle.addEventListener('click', toggleMusic);
+    downloadButton.addEventListener('click', downloadCard);
+    document.getElementById('backButton').addEventListener('click', goHome);
+  </script>
+</body>
+</html>
